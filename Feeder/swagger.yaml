@@ -1,52 +1,121 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Feeder: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/model.yaml#/Feeder"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/swagger.yaml
 info:
-  description:  |
-    Device for feeding animals
   title: Feeder
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Feeder
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/examples/example-normalized.jsonld"
+  description: Device for feeding animals
+  version: 0.0.1
+externalDocs:
+  description: Feeder data model
+  url: https://github.com/smart-data-models/dataModel.Aquaculture/tree/master/Feeder
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFeederEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Feeder
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Feeder'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Feeder:237
+                    type: Feeder
+                    name: Feeder237
+                    location:
+                      type: Point
+                      coordinates:
+                      - 26.560462
+                      - -88.083673
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aquaculture/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Feeder:237
+                    type: Feeder
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-06-21T01:42:26Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-11-13T12:08:43Z'
+                    name:
+                      type: Property
+                      value: Feeder237
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Feeder:items:DMYD:47961196
+                      - urn:ngsi-ld:Feeder:items:FZPW:38870506
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Feeder:items:MXLC:68141056
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 26.560462
+                        - -88.083673
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Le Thalassa – Bat B 444
+                        addressLocality: VALBONNE
+                        addressRegion: ''
+                        addressCountry: FRANCE
+                        postalCode: '06560'
+                        postOfficeBoxNumber: ''
+                    areaServed:
+                      type: Property
+                      value: Farm2
+                    relatedSource:
+                      type: Property
+                      value:
+                      - applicationEntityId: urn:ngsi-ld:Feeder:items:JCKQ:85722433
+                      - applicationEntityId: urn:ngsi-ld:Feeder:items:QFIQ:55709596
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Aquaculture/master/context.jsonld
+components:
+  schemas:
+    Feeder:
+      $ref: https://smart-data-models.github.io/dataModel.Aquaculture/Feeder/model.yaml#/Feeder

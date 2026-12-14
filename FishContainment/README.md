@@ -7,7 +7,7 @@ Version: 0.0.1
 FishContainment entity represents a fish containment unit (tank, cage, pond, or any enclosed water structure) used in aquaculture to house and monitor fish populations and water quality parameters
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Aquaculture/blob/master/FishContainment/doc/spec.md)
 

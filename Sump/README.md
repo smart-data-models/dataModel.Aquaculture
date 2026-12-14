@@ -7,7 +7,7 @@ Version: 0.0.1
 Sump entity represents a water treatment and recirculation unit in an aquaculture facility, monitoring water quality parameters such as pH, CO2, redox potential, and gas pressure to ensure optimal conditions for fish containment.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Aquaculture/Sump/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Aquaculture/Sump/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Aquaculture/blob/master/Sump/doc/spec.md)
 
