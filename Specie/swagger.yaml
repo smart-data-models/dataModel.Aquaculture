@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Specie: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Specie/model.yaml#/Specie"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aquaculture/Specie/swagger.yaml
 info:
-  description:  |
-    Specie entity describes scientific and physiological parameters of an aquaculture fish species, including digestion, feeding capacity, and biological growth-related properties used for simulation and monitoring
   title: Specie
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: Specie entity describes scientific and physiological parameters of an aquaculture fish species, including digestion, feeding capacity, and biological growth-related properties used for simulation and monitoring
+  version: 0.0.1
+externalDocs:
+  description: Specie data model
+  url: https://github.com/smart-data-models/dataModel.Aquaculture/tree/master/Specie
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getSpecieEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Specie
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Specie
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Specie'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/Specie/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Specie/examples/example.json"
+                  - id: urn:ngsi-ld:Specie:1
+                    type: Specie
+                    absorptionRatio: 0
+                    appetiteFactor: 3
+                    description: this entity defines sientific parameters of a Specie
+                    digestionDelay: 23
+                    hasFishPopulation: urn:ngsi-ld:FishPopulation:01
+                    ingestionDelay: 3
+                    midgutMaxdur: 4
+                    midgutVolume: 10.2
+                    name: salmon
+                    stomachCapacity: 23
+                    transportPattern: 1.2
+                    waterUptake: 2
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/Specie/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/Specie/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:Specie:1
+                    type: Specie
+                    name:
+                      type: Property
+                      value: salmon
+                    description:
+                      type: Property
+                      value: this entity defines sientific parameters of a Specie
+                    absorptionRatio:
+                      type: Property
+                      value: 0
+                    stomachCapacity:
+                      type: Property
+                      value: 23
+                    waterUptake:
+                      type: Property
+                      value: 2
+                    midgutMaxdur:
+                      type: Property
+                      value: 4
+                    ingestionDelay:
+                      type: Property
+                      value: 3
+                    transportPattern:
+                      type: Property
+                      value: 1.2
+                    appetiteFactor:
+                      type: Property
+                      value: 3
+                    midgutVolume:
+                      type: Property
+                      value: 10.2
+                    digestionDelay:
+                      type: Property
+                      value: 3
+                    hasFishPopulation:
+                      type: Relationship
+                      object: urn:ngsi-ld:FishPopulation:01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+components:
+  schemas:
+    Specie:
+      $ref: https://smart-data-models.github.io/dataModel.Aquaculture/Specie/model.yaml#/Specie

@@ -1,52 +1,186 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FishContainment: 
-      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/model.yaml#/FishContainment"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/swagger.yaml
 info:
-  description:  |
-    FishContainment entity represents a fish containment unit (tank, cage, pond, or any enclosed water structure) used in aquaculture to house and monitor fish populations and water quality parameters
   title: FishContainment
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: FishContainment entity represents a fish containment unit (tank, cage, pond, or any enclosed water structure) used in aquaculture to house and monitor fish populations and water quality parameters
+  version: 0.0.1
+externalDocs:
+  description: FishContainment data model
+  url: https://github.com/smart-data-models/dataModel.Aquaculture/tree/master/FishContainment
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getFishContainmentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - FishContainment
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FishContainment
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FishContainment'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/examples/example.json"
+                  - id: urn:ngsi-ld:FishContainment:1
+                    type: FishContainment
+                    category: Tank
+                    location:
+                      type: Point
+                      coordinates:
+                      - 0
+                      - 0
+                    refSump: urn:ngsi-ld:Sump:1
+                    refFarm: urn:ngsi-ld:Farm:1
+                    depth: 10
+                    videoStream: stream URL
+                    temperature:
+                    - 15.2
+                    - 16.1
+                    dissolvedOxygen: 80
+                    pH: 7
+                    redoxPotential: 7
+                    turbidity: 7
+                    conductivity: 7
+                    salinity: 7
+                    totalDissolvedSolids: 35404
+                    marineCurrents: NA
+                    feedingOperation: urn:ngsi-ld:Feeder:AUTO
+                    observation: NA
+                    threats: NA
+                    startedAt: '2021-05-04T08:30:00Z'
+                    fishDensity:
+                    - -26.0
+                    - -24.0
+                    - -15.0
+                    - -18.0
+                    - -27.0
+                    - -26.0
+                    - -25.0
+                    - -25.0
+                    - -25.0
+                    - -25.0
+                    - 25.0
+                    fishDirection: SW
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:FishContainment:1
+                    type: FishContainment
+                    category:
+                      type: Property
+                      value: Tank
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 0
+                        - 0
+                    refSump:
+                      type: Relationship
+                      object: urn:ngsi-ld:Sump:1
+                    refFarm:
+                      type: Relationship
+                      object: urn:ngsi-ld:Farm:1
+                    depth:
+                      type: Property
+                      value: 10
+                      unitCode: MTR
+                    videoStream:
+                      type: Property
+                      value: rtsp://example.com/fishcam
+                    temperature:
+                      type: Property
+                      value: 15.2
+                      unitCode: CEL
+                      observedAt: '2020-06-26T21:32:52Z'
+                    dissolvedOxygen:
+                      type: Property
+                      value: 80
+                      unitCode: P1
+                      observedAt: '2020-06-26T21:32:52Z'
+                    pH:
+                      type: Property
+                      value: 7
+                      unitCode: Q30
+                      observedAt: '2020-06-26T21:32:52Z'
+                    redoxPotential:
+                      type: Property
+                      value: 7
+                      unitCode: 2Z
+                      observedAt: '2020-06-26T21:32:52Z'
+                    turbidity:
+                      type: Property
+                      value: 7
+                      unitCode: NTU
+                      observedAt: '2020-06-26T21:32:52Z'
+                    conductivity:
+                      type: Property
+                      value: 7
+                      unitCode: S4
+                      observedAt: '2020-06-26T21:32:52Z'
+                    salinity:
+                      type: Property
+                      value: 7
+                      unitCode: GL
+                      observedAt: '2020-06-26T21:32:52Z'
+                    totalDissolvedSolids:
+                      type: Property
+                      value: 35404
+                      unitCode: G42
+                      observedAt: '2020-06-26T21:32:52Z'
+                    marineCurrents:
+                      type: Property
+                      value: NA
+                    fishDensity:
+                      type: Property
+                      value: -26.0
+                      observedAt: '2021-10-19T14:22:19Z'
+                    fishSpeed:
+                      type: Property
+                      value: 25.0
+                      observedAt: '2021-10-19T14:22:19Z'
+                    fishDirection:
+                      type: Property
+                      value: SW
+                      observedAt: '2021-10-19T14:22:19Z'
+                    startedAt:
+                      type: Property
+                      value: '2021-05-04T08:30:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/data-models/master/context.jsonld
+components:
+  schemas:
+    FishContainment:
+      $ref: https://smart-data-models.github.io/dataModel.Aquaculture/FishContainment/model.yaml#/FishContainment
